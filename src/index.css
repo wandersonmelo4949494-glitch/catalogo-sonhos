@@ -1,0 +1,483 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+/* Fonte principal - Corleone Due para títulos e destaques */
+@font-face {
+  font-family: 'Corleone Due';
+  src: url('https://www.onlinewebfonts.com/svg/download?file_id=e328dbe5d7aa7bc2fb0f44da6e1ecfed') format('woff2'),
+       url('https://www.onlinewebfonts.com/svg/download?file_id=e328dbe5d7aa7bc2fb0f44da6e1ecfed') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 97%;
+    --foreground: 0 0% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    --primary: 0 83% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 10%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 91%;
+    --input: 0 0% 91%;
+    --ring: 0 83% 42%;
+
+    --radius: 0.5rem;
+
+    --honda-red: 0 83% 42%;
+    --honda-red-dark: 0 75% 35%;
+    --whatsapp-green: 142 70% 49%;
+    --copper: 28 73% 44%;
+    --text-secondary: 0 0% 47%;
+
+    --notice-bg: 210 100% 96%;
+    --notice-bg-glow: 210 100% 91%;
+    --notice-border: 210 60% 90%;
+    --notice-ring: 212 100% 93%;
+    --notice-accent: 214 100% 32%;
+    --notice-accent-foreground: 0 0% 100%;
+    --notice-title: 215 40% 14%;
+    --notice-body: 215 20% 35%;
+    --notice-muted: 215 16% 52%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(0 83% 42%) 0%, hsl(0 75% 35%) 100%);
+
+    --vitrine-blue: 214.3529 100% 32.3529%;
+    --vitrine-white: 0 0% 100%;
+    --vitrine-frame: 220 18% 12%;
+    --vitrine-frame-edge: 215 15% 28%;
+    --vitrine-base: 210 20% 88%;
+    --vitrine-base-edge: 213 16% 66%;
+    --vitrine-whatsapp: 142 76% 36%;
+    --vitrine-whatsapp-hover: 142 76% 31%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-montserrat;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display {
+    @apply font-corleone;
+  }
+}
+
+@layer utilities {
+  .animate-pulse-soft {
+    animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-soft {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.95;
+      transform: scale(1.10);
+    }
+  }
+
+  /* Animação de marquee infinito */
+  .animate-marquee {
+    animation: marquee 20s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer utilities {
+  .notice-card-in {
+    animation: notice-card-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .notice-fade-up {
+    animation: notice-fade-up 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes notice-card-in {
+    from { opacity: 0; transform: translateY(14px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes notice-fade-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .notice-card-in, .notice-fade-up { animation: none; }
+  }
+}
+
+@layer components {
+  .vitrine {
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    background: hsl(var(--vitrine-blue));
+    color: hsl(var(--vitrine-white));
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .vitrine-brand {
+    width: min(1120px, calc(100% - 3rem));
+    margin: 0 auto;
+    padding-top: 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .vitrine-logo {
+    display: block;
+    width: auto;
+    max-width: min(240px, 60vw);
+    height: 62px;
+    flex-shrink: 0;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  .vitrine-brand-name {
+    flex-shrink: 0;
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+
+  .vitrine-brand-line {
+    height: 1px;
+    flex: 1;
+    background: hsl(var(--vitrine-white) / 0.35);
+  }
+
+  .vitrine-content {
+    width: min(1120px, calc(100% - 3rem));
+    margin: 0 auto;
+    padding: clamp(2.5rem, 6vh, 5rem) 0 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .vitrine h1 {
+    margin: 0;
+    color: hsl(var(--vitrine-white));
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+  }
+
+  .vitrine h1 span {
+    color: hsl(var(--vitrine-white));
+    white-space: nowrap;
+  }
+
+  .vitrine-description {
+    max-width: 760px;
+    margin: 1.25rem auto 0;
+    color: hsl(var(--vitrine-white) / 0.9);
+    font-size: clamp(1rem, 1.8vw, 1.25rem);
+    line-height: 1.6;
+  }
+
+  .vitrine-devices {
+    position: relative;
+    width: min(100%, 960px);
+    height: clamp(310px, 39vw, 480px);
+    margin-top: 2.25rem;
+  }
+
+  .vitrine-notebook {
+    position: absolute;
+    top: 0;
+    left: 46%;
+    width: min(78%, 760px);
+    transform: translateX(-50%);
+  }
+
+  .vitrine-notebook-frame {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    padding: 0.65rem;
+    border: 1px solid hsl(var(--vitrine-frame-edge));
+    border-radius: 1.1rem 1.1rem 0.45rem 0.45rem;
+    background: hsl(var(--vitrine-frame));
+    box-shadow: 0 24px 50px hsl(220 60% 10% / 0.32);
+  }
+
+  .vitrine-camera {
+    position: absolute;
+    z-index: 2;
+    top: 0.25rem;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: hsl(var(--vitrine-frame-edge));
+  }
+
+  .vitrine-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: hsl(var(--vitrine-frame));
+  }
+
+  .vitrine-screen video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .vitrine-loading {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    background: hsl(var(--vitrine-frame));
+    color: hsl(var(--vitrine-white) / 0.85);
+    font-size: 0.8rem;
+    font-weight: 500;
+    pointer-events: none;
+  }
+
+  .vitrine-loading-dot {
+    width: 0.8rem;
+    height: 0.8rem;
+    border: 2px solid hsl(var(--vitrine-white) / 0.25);
+    border-top-color: hsl(var(--vitrine-white));
+    border-radius: 999px;
+    animation: vitrine-spin 0.8s linear infinite;
+  }
+
+  @keyframes vitrine-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .vitrine-notebook-base {
+    width: calc(100% + 3rem);
+    height: 1rem;
+    margin-left: -1.5rem;
+    border-radius: 0 0 1rem 1rem;
+    background: hsl(var(--vitrine-base));
+    box-shadow: 0 12px 24px hsl(220 60% 10% / 0.24);
+  }
+
+  .vitrine-notebook-base span {
+    display: block;
+    width: 16%;
+    height: 0.3rem;
+    margin: 0 auto;
+    border-radius: 0 0 0.5rem 0.5rem;
+    background: hsl(var(--vitrine-base-edge));
+  }
+
+  .vitrine-phone {
+    position: absolute;
+    z-index: 4;
+    right: 0;
+    bottom: 0;
+    aspect-ratio: 9 / 19;
+    width: clamp(100px, 14vw, 168px);
+    padding: 0.45rem;
+    border: 1px solid hsl(var(--vitrine-frame-edge));
+    border-radius: 1.8rem;
+    background: hsl(var(--vitrine-frame));
+    box-shadow: 0 24px 50px hsl(220 60% 10% / 0.38);
+  }
+
+  .vitrine-phone .vitrine-screen {
+    border-radius: 1.35rem;
+  }
+
+  .vitrine-phone-camera {
+    position: absolute;
+    z-index: 4;
+    top: 0.65rem;
+    left: 50%;
+    width: 34%;
+    height: 0.85rem;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: hsl(var(--vitrine-frame));
+  }
+
+  .vitrine-video-notice {
+    max-width: 580px;
+    margin: 1rem auto 0;
+    color: hsl(var(--vitrine-white) / 0.72);
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .vitrine-cta {
+    min-width: 250px;
+    margin-top: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 0.015em;
+    box-shadow: 0 12px 28px hsl(220 60% 10% / 0.25);
+  }
+
+  .vitrine-whatsapp-icon {
+    width: 1.35rem;
+    height: 1.35rem;
+    object-fit: contain;
+  }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    .vitrine-devices {
+      height: auto;
+      aspect-ratio: 1.9;
+    }
+
+    .vitrine-phone {
+      right: 7%;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .vitrine-brand {
+      width: calc(100% - 2rem);
+      padding-top: 1.25rem;
+      gap: 1rem;
+    }
+
+    .vitrine-logo {
+      max-width: 190px;
+      height: 50px;
+    }
+
+    .vitrine-brand-name {
+      font-size: 1.35rem;
+    }
+
+    .vitrine-content {
+      width: calc(100% - 2rem);
+      padding: 2.75rem 0 2rem;
+    }
+
+    .vitrine h1 {
+      font-size: clamp(2rem, 10vw, 3rem);
+      line-height: 1.08;
+    }
+
+    .vitrine-description {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .vitrine-devices {
+      height: clamp(255px, 75vw, 330px);
+      margin-top: 1.75rem;
+    }
+
+    .vitrine-notebook {
+      left: 46%;
+      width: 96%;
+    }
+
+    .vitrine-notebook-frame {
+      padding: 0.4rem;
+      border-radius: 0.75rem 0.75rem 0.3rem 0.3rem;
+    }
+
+    .vitrine-camera {
+      top: 0.14rem;
+      width: 3px;
+      height: 3px;
+    }
+
+    .vitrine-notebook-base {
+      width: calc(100% + 1.4rem);
+      height: 0.7rem;
+      margin-left: -0.7rem;
+    }
+
+    .vitrine-phone {
+      width: clamp(80px, 23vw, 105px);
+      padding: 0.3rem;
+      border-radius: 1.25rem;
+    }
+
+    .vitrine-phone .vitrine-screen {
+      border-radius: 0.95rem;
+    }
+
+    .vitrine-phone-camera {
+      top: 0.45rem;
+      height: 0.55rem;
+    }
+
+    .vitrine-loading {
+      gap: 0.35rem;
+      font-size: 0.65rem;
+    }
+
+    .vitrine-loading-dot {
+      width: 0.65rem;
+      height: 0.65rem;
+    }
+
+    .vitrine-video-notice {
+      max-width: 330px;
+      font-size: 0.72rem;
+    }
+
+    .vitrine-cta {
+      width: min(100%, 320px);
+      font-size: 0.9rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vitrine-loading-dot { animation: none; }
+  }
+}
