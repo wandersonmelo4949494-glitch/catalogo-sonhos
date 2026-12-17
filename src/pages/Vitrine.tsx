@@ -44,7 +44,7 @@ export default function Vitrine() {
       <header className="vitrine-brand">
         <img
           className="vitrine-logo"
-          src="/images/logo-agiliza-sonhos.png"
+          src="/images/vitrine/logo-agiliza-sonhos.png"
           alt="Agiliza Sonhos"
           style={{ display: logoLoaded ? "block" : "none" }}
           onLoad={() => setLogoLoaded(true)}

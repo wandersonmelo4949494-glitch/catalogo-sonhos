@@ -8,7 +8,7 @@ describe("logotipo da vitrine", () => {
   it("usa o PNG público e mantém o nome até a imagem carregar", () => {
     render(<Vitrine />);
     const logo = screen.getByAltText("Agiliza Sonhos");
-    expect(logo).toHaveAttribute("src", "/images/logo-agiliza-sonhos.png");
+    expect(logo).toHaveAttribute("src", "/images/vitrine/logo-agiliza-sonhos.png");
     expect(logo).not.toBeVisible();
     expect(screen.getByText("Agiliza Sonhos", { selector: "span" })).toBeVisible();
 
