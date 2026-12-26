@@ -313,6 +313,41 @@ export const LiberacredModal = ({
   return (
     <>
     <style>{`
+      @media (min-width: 768px) and (max-width: 1199px) {
+        .liberacred-plan-card {
+          min-width: 0;
+          container-type: inline-size;
+        }
+        .liberacred-plan-card .liberacred-plan-body {
+          min-width: 0;
+          padding: 6px;
+        }
+        .liberacred-plan-card .liberacred-plan-monthly {
+          min-width: 0;
+          padding-left: 4px;
+          padding-right: 4px;
+        }
+        .liberacred-plan-card .liberacred-plan-value {
+          font-size: clamp(0.75rem, 11cqw, 1.125rem);
+        }
+        .liberacred-plan-card .liberacred-plan-total {
+          font-size: clamp(0.625rem, 9cqw, 0.875rem);
+        }
+        .liberacred-plan-card .liberacred-plan-label {
+          letter-spacing: normal;
+        }
+        .liberacred-plan-card .liberacred-plan-value,
+        .liberacred-plan-card .liberacred-plan-total,
+        .liberacred-plan-card .liberacred-plan-label {
+          white-space: normal;
+          overflow-wrap: anywhere;
+          max-width: 100%;
+        }
+        .liberacred-plan-card .liberacred-plan-body > div {
+          min-width: 0;
+          overflow-wrap: anywhere;
+        }
+      }
       @media (max-width: 767px) {
         .liberacred-modal-shell {
           top: calc(env(safe-area-inset-top) + 0.75rem) !important;
@@ -526,7 +561,7 @@ export const LiberacredModal = ({
                       className="shrink-0 basis-[var(--lc-item)] w-[var(--lc-item)] px-1.5 flex"
                     >
                     <div
-                      className="relative rounded-2xl overflow-hidden shadow-md bg-white border-2 flex flex-col w-full animate-fade-in"
+                      className="liberacred-plan-card relative rounded-2xl overflow-hidden shadow-md bg-white border-2 flex flex-col w-full animate-fade-in"
                       style={{ borderColor: BRAND }}
                     >
 
@@ -550,16 +585,16 @@ export const LiberacredModal = ({
                       </div>
 
                       {/* Corpo */}
-                      <div className="relative z-10 p-3 flex flex-col gap-2 flex-1">
-                        <div className="rounded-lg px-3 py-3 text-center text-white" style={{ backgroundColor: BRAND }}>
-                          <div className="text-[10px] uppercase tracking-wider opacity-90 whitespace-nowrap">Parcela mensal</div>
-                          <div className="text-xl md:text-2xl font-extrabold leading-tight my-1 whitespace-nowrap">{formatBRL(planoAtual.valor_parcela)}</div>
+                      <div className="liberacred-plan-body relative z-10 p-3 flex flex-col gap-2 flex-1">
+                        <div className="liberacred-plan-monthly rounded-lg px-3 py-3 text-center text-white" style={{ backgroundColor: BRAND }}>
+                          <div className="liberacred-plan-label text-[10px] uppercase tracking-wider opacity-90 whitespace-nowrap">Parcela mensal</div>
+                          <div className="liberacred-plan-value text-xl md:text-2xl font-extrabold leading-tight my-1 whitespace-nowrap">{formatBRL(planoAtual.valor_parcela)}</div>
                           <div className="text-[11px] opacity-90 mt-0.5">em {planoAtual.quantidade_parcelas}x</div>
                         </div>
 
                         <div className="rounded-lg bg-gray-50 p-1.5 text-center">
-                          <div className="text-[9px] uppercase text-gray-500 tracking-wider whitespace-nowrap">Valor acumulado</div>
-                          <div className="text-sm font-bold text-gray-900 whitespace-nowrap">{formatBRL(planoAtual.valor_acumulado)}</div>
+                          <div className="liberacred-plan-label text-[9px] uppercase text-gray-500 tracking-wider whitespace-nowrap">Valor acumulado</div>
+                          <div className="liberacred-plan-total text-sm font-bold text-gray-900 whitespace-nowrap">{formatBRL(planoAtual.valor_acumulado)}</div>
                         </div>
 
                         {planoAtual.frase_campanha && (
